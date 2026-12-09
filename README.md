@@ -4,6 +4,23 @@
 
 **首发实测环境为 Windows 和 Antigravity 2.39.0。** 保留了上游的 macOS、Linux 安装脚本。
 
+## 参考与整合
+
+- **AGY Band** 提供插件基础、安装器和输入框增强功能。其插件骨架及后台进程机制源自 **agy-powertools**。[AGY Band v1.0.0](https://github.com/JetsonChan/agy-band/releases/tag/v1.0.0) · [agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)
+- **CC-Usage-Band** 是上下文、缓存命中率和双窗口配额显示的设计参考。[CC-Usage-Band](https://github.com/JetsonChan/CC-Usage-Band)
+- **find-codex** 随插件安装，把输入框里的任务交给本机 **Codex CLI**，并把结论带回当前对话。[find-codex 源码](skills/find-codex)
+- **Obsidian Prism** 可独立安装。两者同时运行时，本插件用 Antigravity 的原生额度数据补齐 Prism 面板中缺失的周配额。[Obsidian Prism](https://github.com/RMvdesi/obsidian-prism)
+
+## 插件截图
+
+Antigravity 输入框右侧，齿轮和圆形 Codex 按钮位于 Turbo 左边。
+
+![Antigravity 输入框底栏，显示模型选择器、AGY Band 设置和 Codex 按钮](docs/images/composer-codex.png)
+
+设置面板可控制 Codex 按钮和各项用量指标。
+
+![AGY Band 设置面板，提供 Codex、上下文、缓存及两种额度窗口的开关](docs/images/composer-settings.png)
+
 ## Windows 安装与升级
 
 1. 从 [GitHub Releases](https://github.com/guoyuanyuan20230716-max/agy-band-compat/releases) 下载 `agy-band-v*.zip` 并解压。
@@ -36,6 +53,6 @@ Antigravity 的原生组件可用时，沿用 AGY Band 的完整界面。组件�
 powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1 --keep-settings
 ```
 
-## 来源与许可证
+## 许可证
 
-基于 [JetsonChan/agy-band v1.0.0](https://github.com/JetsonChan/agy-band/releases/tag/v1.0.0)，沿用 MIT 许可证与原作者版权声明。上游部分来自 [WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)，指标样式受 [JetsonChan/CC-Usage-Band](https://github.com/JetsonChan/CC-Usage-Band) 启发。详见 [LICENSE](LICENSE)。
+本项目沿用 AGY Band 的 MIT 许可证，并保留原作者版权声明。[LICENSE](LICENSE)
