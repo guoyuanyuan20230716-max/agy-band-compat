@@ -1,0 +1,7 @@
+{
+  "name": "agy-band",
+  "displayName": "AGY Band Compat",
+  "version": "1.0.1",
+  "description": "A compact Antigravity composer with a Codex shortcut and a compatibility mode for Antigravity 2.39.",
+  "logo": "assets/logo.svg"
+}
