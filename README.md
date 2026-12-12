@@ -2,6 +2,8 @@
 
 给 Antigravity 输入框加上 Codex 快捷按钮。全新安装默认只显示按钮和 AGY Band 设置入口。可在设置中开启上下文、缓存命中率和 5 小时／7 天额度。在 Antigravity 提供相应会话或额度数据时，指标会显示在底栏。
 
+**v1.0.4 新增简体中文界面。** 插件设置里的「界面汉化」可选「跟随系统」「简体中文」或「关闭」。默认跟随系统，简体中文系统上会翻译 Antigravity 的桌面窗口，包括侧栏、菜单、设置和常见提示。适用范围是桌面窗口内的界面，聊天内容、项目名和文件名仍使用其原文。
+
 **已在 Windows 的 Antigravity 2.39.0 和 2.40.0 上测试。** Antigravity 2.40 请使用 v1.0.3 或更新版本。保留了上游的 macOS、Linux 安装脚本。
 
 ## 参考与整合
@@ -9,7 +11,10 @@
 - **AGY Band** 提供插件基础、安装器和输入框增强功能。其插件骨架及后台进程机制源自 **agy-powertools**。[AGY Band v1.0.0](https://github.com/JetsonChan/agy-band/releases/tag/v1.0.0) · [agy-powertools](https://github.com/WhiteBr1ck/agy-powertools)
 - **CC-Usage-Band** 是上下文、缓存命中率和双窗口配额显示的设计参考。[CC-Usage-Band](https://github.com/JetsonChan/CC-Usage-Band)
 - **find-codex** 随插件安装，把输入框里的任务交给本机 **Codex CLI**，并把结论带回当前对话。[find-codex 源码](skills/find-codex)
+- **antigravity-chinese** 提供简体中文词库与翻译引擎，Prism 的简体中文词库也源自该项目。[antigravity-chinese](https://github.com/yiheng8023/antigravity-chinese)
 - **Obsidian Prism** 可独立安装。两者同时运行时，本插件用 Antigravity 的原生额度数据补齐 Prism 面板中缺失的周配额。[Obsidian Prism](https://github.com/RMvdesi/obsidian-prism)
+
+两款插件都开启汉化时，已启用的 Prism 汉化继续负责界面翻译。只安装 AGY Band Compat 时也可独立使用简体中文。
 
 ## 插件截图
 
