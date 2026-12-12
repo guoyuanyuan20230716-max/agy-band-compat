@@ -3,7 +3,23 @@ import assert from 'node:assert/strict';
 import {mkdtempSync,readdirSync,writeFileSync,readFileSync,rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
-import {createNativeDeclarationCache,declaredNativeNames} from '../lib/native-cache.mjs';
+import {createServer} from 'node:http';
+import {createNativeDeclarationCache,declaredNativeNames,readLocalBundle} from '../lib/native-cache.mjs';
+
+test('loads the native bundle from an HTTP loopback hub', async t => {
+  const server = createServer((request, response) => {
+    assert.equal(request.url, '/main.js');
+    response.end('var NativeQuota = true;');
+  });
+  await new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(0, '127.0.0.1', resolve);
+  });
+  t.after(() => new Promise(resolve => server.close(resolve)));
+  const result = await readLocalBundle(`http://127.0.0.1:${server.address().port}`);
+  assert.equal(result.source, 'var NativeQuota = true;');
+  assert.throws(() => readLocalBundle('http://example.com'), /只支持本机界面/);
+});
 
 test('component cache reuses validated names across reconnects and processes, but refreshes changed builds',async()=>{
   const directory=mkdtempSync(join(tmpdir(),'agy-component-cache-'));let parses=0;

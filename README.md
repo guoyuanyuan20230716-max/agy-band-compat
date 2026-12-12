@@ -2,7 +2,7 @@
 
 给 Antigravity 输入框加上 Codex 快捷按钮。全新安装默认只显示按钮和 AGY Band 设置入口。可在设置中开启上下文、缓存命中率和 5 小时／7 天额度。在 Antigravity 提供相应会话或额度数据时，指标会显示在底栏。
 
-**首发实测环境为 Windows 和 Antigravity 2.39.0。** 保留了上游的 macOS、Linux 安装脚本。
+**已在 Windows 的 Antigravity 2.39.0 和 2.40.0 上测试。** Antigravity 2.40 请使用 v1.0.3 或更新版本。保留了上游的 macOS、Linux 安装脚本。
 
 ## 参考与整合
 
